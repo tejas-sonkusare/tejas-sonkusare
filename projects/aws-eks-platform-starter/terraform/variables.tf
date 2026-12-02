@@ -14,6 +14,12 @@ variable "cluster_name" {
   default = "tejas-platform-eks"
 }
 
+variable "cluster_version" {
+  description = "EKS Kubernetes version; verify AWS regional support before provisioning."
+  type        = string
+  default     = "1.34"
+}
+
 variable "node_instance_type" {
   description = "Worker node instance type. Check regional availability and cost."
   type        = string
@@ -23,5 +29,5 @@ variable "node_instance_type" {
 variable "cluster_endpoint_public_access_cidrs" {
   description = "Restrict this to your public IP CIDR before applying; do not leave open to the internet."
   type        = list(string)
-  default     = ["0.0.0.0/0"]
+  nullable    = false
 }
