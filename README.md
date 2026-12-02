@@ -42,6 +42,28 @@ Hey! I'm **Tejas Sonkusare**, a Computer Science Engineering graduate (2024), in
 
 ---
 
+## ☁️ DevOps & Cloud Engineering Lab
+
+Building a practical AWS platform engineering project with **Terraform, EKS, Docker, Kubernetes, GitHub Actions, Prometheus and Grafana**.
+
+<a href="projects/aws-eks-platform-starter/README.md"><img src="https://img.shields.io/badge/Explore-AWS%20EKS%20Platform-0B7285?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Explore AWS EKS platform project"/></a>
+
+<details>
+<summary><b>Platform architecture</b></summary>
+<br/>
+
+```text
+GitHub Push → GitHub Actions → Docker / GHCR
+                    |
+Terraform → AWS VPC + EKS → Kubernetes Deployment
+                                  |
+                         Prometheus + Grafana
+```
+
+</details>
+
+---
+
 ## 🚀 Featured Projects
 
 | Project | What it is |
