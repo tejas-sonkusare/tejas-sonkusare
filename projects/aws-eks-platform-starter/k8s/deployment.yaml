@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: ghcr.io/OWNER/REPOSITORY/platform-demo:latest
+          image: ghcr.io/tejas-sonkusare/tejas-sonkusare/platform-demo:latest
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
