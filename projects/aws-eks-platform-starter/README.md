@@ -48,6 +48,7 @@ Grafana ----------- dashboards and visualization
 Requirements: Docker.
 
 ```bash
+cd projects/aws-eks-platform-starter
 docker build -t platform-demo:local ./app
 docker run --rm -p 8080:8080 platform-demo:local
 ```
@@ -64,14 +65,14 @@ For AWS workflows, configure GitHub OIDC in AWS IAM and add these GitHub Actions
 - `TF_STATE_BUCKET`: existing S3 bucket for Terraform state
 - `AWS_REGION`: deployment region, e.g. `ap-south-1`
 
-The S3 bucket must already exist, have versioning enabled, and block public access. The backend uses S3 native state locking (`use_lockfile = true`). Restrict the IAM role to this repository and the required resources. Do not store AWS access keys in GitHub secrets.
+Set `cluster_endpoint_public_access_cidrs` to your current public IP in CIDR form (for example `203.0.113.10/32`); never expose the Kubernetes API to `0.0.0.0/0`. The S3 bucket must already exist, have versioning enabled, and block public access. The backend uses S3 native state locking (`use_lockfile = true`). Restrict the IAM role to this repository and the required resources. Do not store AWS access keys in GitHub secrets.
 
 ## 3. Provision AWS EKS
 
 Requirements: Terraform >= 1.10, AWS CLI, kubectl, Helm, and an AWS role with appropriately scoped permissions.
 
 ```bash
-cd terraform
+cd projects/aws-eks-platform-starter/terraform
 terraform init \
   -backend-config="bucket=$TF_STATE_BUCKET" \
   -backend-config="key=tejas-platform/terraform.tfstate" \
@@ -79,10 +80,10 @@ terraform init \
   -backend-config="use_lockfile=true"
 terraform fmt -check
 terraform validate
-terraform plan
+terraform plan -var='cluster_endpoint_public_access_cidrs=["YOUR_PUBLIC_IP/32"]'
 ```
 
-Review the plan carefully. To create infrastructure, run `terraform apply` only after understanding the resources and cost. The EKS cluster and worker nodes incur ongoing AWS charges.
+Review the plan carefully. To create infrastructure, run `terraform apply` only after understanding the resources and cost. The EKS cluster, worker nodes and single NAT Gateway incur ongoing AWS charges.
 
 After provisioning:
 
