@@ -55,6 +55,36 @@ Hey! I'm **Tejas Sonkusare**, a Computer Science Engineering graduate (2024), in
 
 ---
 
+## 🏗️ Project Architecture Snapshots
+
+These diagrams summarize the documented high-level flow of selected projects. They are architecture overviews, not deployment topology diagrams.
+
+<details>
+<summary><b>Job Finder Plus — Full-stack architecture</b></summary>
+<br/>
+<img src="assets/job-finder-architecture.svg" width="100%" alt="Job Finder Plus architecture diagram"/>
+</details>
+
+<details>
+<summary><b>DilKiBaat — Booking platform architecture</b></summary>
+<br/>
+<img src="assets/dilkibaat-architecture.svg" width="100%" alt="DilKiBaat architecture diagram"/>
+</details>
+
+<details>
+<summary><b>VigiLux — Surveillance workflow</b></summary>
+<br/>
+<img src="assets/vigilux-architecture.svg" width="100%" alt="VigiLux architecture diagram"/>
+</details>
+
+<details>
+<summary><b>HyperFood — Multi-portal workflow</b></summary>
+<br/>
+<img src="assets/hyperfood-architecture.svg" width="100%" alt="HyperFood architecture diagram"/>
+</details>
+
+---
+
 ## 📊 GitHub Analytics
 
 <div align="center">
